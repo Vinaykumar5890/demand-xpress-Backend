@@ -46,7 +46,7 @@ router.post("/login", async (req, res) => {
     if (!comparePassword) return res.status(400).json({ msg: "Invalid credentials" });
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "7h" });
-    res.status(200).json({ token });
+    res.status(200).json({ token,user:{_id:user._id}});
   } catch (err) {
     res.status(400).json({msg: err.message });
   }
